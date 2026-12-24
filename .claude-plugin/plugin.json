@@ -1,0 +1,22 @@
+{
+  "name": "agent-ready-report",
+  "displayName": "Agent Ready Report",
+  "version": "1.2.0",
+  "description": "Scan a public website and report how ready it is for AI agents and AI search, with every result explained in plain English and technically, up to three fixes to make first, and instructions for making the agent readiness and AI search ones.",
+  "author": {
+    "name": "agenticplug.ai",
+    "email": "info@agenticplug.ai",
+    "url": "https://agenticplug.ai"
+  },
+  "homepage": "https://agenticplug.ai/agent-ready-report",
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://agenticplug.ai/privacy-policy#agent-ready-report",
+  "keywords": [
+    "agent readiness",
+    "AI search",
+    "website audit",
+    "MCP",
+    "agentic commerce",
+    "AEO"
+  ]
+}
