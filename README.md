@@ -43,7 +43,7 @@ Agent Ready Report scans the homepage, a set of standard files and addresses on 
 - The markup it writes for a structured data fix is a basic starting block for the homepage. The assistant may also read your homepage's text to prepare it.
 - The same site can be scanned about four times a minute, and a repeat request within 10 minutes usually gets the saved result.
 
-A report is an automated check at one point in time. It does not guarantee how any AI assistant or search engine will treat a website.
+A report is an automated check at one point in time.
 
 ## What's inside
 
