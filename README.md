@@ -8,7 +8,7 @@ Agent Ready Report is a website scanner by agenticplug.ai that shows how ready a
 
 Agent Ready Report is for business owners, marketers and developers who want to know whether AI assistants can find, read and use a website. You can ask it about any public website, for example:
 
-- "Can ChatGPT and Perplexity read my website?"
+- "Can ChatGPT read my website?"
 - "Can AI agents interact with my website?"
 - "What should I fix first for AI search?"
 - "Is my online store ready for AI shopping agents?"
@@ -40,7 +40,6 @@ Agent Ready Report scans the homepage, a set of standard files and addresses on 
 
 - It cannot scan private networks, IP addresses or pages behind a login.
 - When a site doesn't answer, or its bot protection stops the scanner, the affected checks usually say "couldn't check" instead of failing.
-- The markup it writes for a structured data fix is a basic starting block for the homepage. The assistant may also read your homepage's text to prepare it.
 - The same site can be scanned about four times a minute, and a repeat request within 10 minutes usually gets the saved result.
 
 A report is an automated check at one point in time.
