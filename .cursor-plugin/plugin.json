@@ -17,6 +17,6 @@
     "agentic commerce",
     "AEO"
   ],
-  "logo": "assets/icon.png",
+  "logo": ".claude-plugin/icon.png",
   "mcpServers": "./.mcp.json"
 }
