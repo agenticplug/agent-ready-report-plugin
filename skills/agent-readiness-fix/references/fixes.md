@@ -69,8 +69,8 @@ Leave these out unless the owner has said they have the service. When they do, a
 | `oauthDiscovery` | Sign-in for other software, run on this site's own address | Publish the sign-in service's own metadata, with an issuer that matches the address it's served from. If the sign-in runs on another domain, the file belongs there. Don't copy it here, and say this check will keep failing |
 | `oauthProtectedResource` | An API or MCP server behind that sign-in | Name the exact address of the API or server as the resource, and the real sign-in service, and publish the file on that address's own host. This check passes only when that is the site's own root address. If it isn't, don't change a working value to pass |
 | `authMd` | A way for agents to register | Document the real registration steps. If agents can't register yet, there is nothing to publish. If the site has auth.md and is adding OAuth metadata, the `agent_auth` details go in at the same time |
-| `mcpServerCard` | An MCP server | Use a name in reverse-domain form, such as `com.example/bookings`, a description of up to 100 characters, and the server's real version and address. List the card in the site's `/.well-known/ai-catalog.json`, which is where assistants look |
+| `mcpServerCard` | An MCP server | Use a name in reverse-domain form, such as `com.example/bookings`, a description of up to 100 characters, and the server's real version and address. List the card in the site's `ai-catalog` file under `/.well-known/`, at the exact address `explain_check` gives. That's where assistants look |
 | `a2aAgentCard` | The business's own AI agent, open to other agents | Describe what it can do and its real address |
 | `dnsAid` | An agent or MCP server, and access to the domain's DNS | DNS changes can take the site or email down. The person who manages the domain adds the record; a coding agent doesn't |
 
-Never put a password, key or secret in any of these files. They are all public.
+All of these files are public. Never put anything private in them, such as sign-in details.
