@@ -12,7 +12,7 @@ Otherwise, run the full report once, say what it means, and pick up to three fix
 ## 1. Scan
 
 1. You need the website's address. Ask for it if you don't have it.
-2. Call `scan_website` with that address. Set `sells_online` only when the owner has said whether they sell online. One scan covers all three categories, so never scan once per category.
+2. Call `scan_website` with that address. An address with a page in it scans that page: 12 of the checks read the page, and the rest cover the site. So for a question about one page, use the page's full address. For a question about the whole site, use only the domain, even if they pasted a longer address. If you can't tell which they mean, scan what they gave and say which page it was. Set `sells_online` only when the owner has said whether they sell online. One scan covers all three categories, so never scan once per category.
 3. If they asked for the full report, the evidence or the technical detail, set `detail` to "full".
 4. If the tool returns an error, pass on what it says and stop. If it isn't available, say that Agent Ready Report isn't connected and stop. Never estimate a result.
 
@@ -25,6 +25,7 @@ A failed check reads "Missing or not working" in the report.
   - **An error, a timeout or a sign-in page:** ask whether the site is down, unfinished or private.
 - **Some checks couldn't run:** name them as not checked. Never count them as failed. If robots.txt gave a server error, say that the host should fix it soon, because crawlers may stay away from the whole site until it loads.
 - **The report is about another site** than the one they gave (a different domain, not only www or https added), because visitors are sent there: say so and ask whether that's the right site before you rank anything.
+- **The report is about one page:** say which page it read. If the page redirected or couldn't be read, say that before you rank anything. Findings marked "This page" are about that page only, so don't say the whole site has them. If the report says that something after a ? or # was left out of the address, pass that on.
 - **It looks like a shop but the report says it doesn't sell online:** ask the owner. If they do sell online, scan again with `sells_online` set to "yes". If the report says it sells online and it doesn't, scan again with "no".
 
 ## 3. Pick the top three
@@ -40,7 +41,7 @@ Use [references/fix-order.md](references/fix-order.md). It says which findings b
 Write it in this order:
 
 1. **The answer** in one sentence. If they asked about one thing, such as whether ChatGPT can read the site or whether AI agents can buy from the store, answer that first and go through each check that bears on it. For Claude, say that the scan reads what robots.txt allows but doesn't test Claude's crawlers against the server.
-2. **The tallies,** in the report's own words, such as "3 of 16 agent-readiness checks passing". Never call the result a level, a score out of 100 or a grade.
+2. **The tallies,** in the report's own words, such as "3 of 16 agent-readiness checks passing". Never call the result a level, a score out of 100 or a grade. On one page's report, add that they mix checks of that page with checks of the whole site.
 3. **Every check,** only when they asked for the full report or the evidence: its result, what counts as a pass, what the scan saw and its official sources.
 4. **The top three fixes.** Give each one these six lines:
    - **Finding:** what's wrong, in plain words
@@ -50,7 +51,7 @@ Write it in this order:
    - **Fix:** what has to change, in a sentence. Don't write the code, file or markup here
    - **Evidence:** the finding's own wording and details. The request-by-request evidence comes only with `detail` set to "full". Don't add any that the report doesn't show
 5. **What can wait,** in one or two sentences: any medium findings that didn't fit in the top three, the low ones, and the checks for services the business doesn't have.
-6. **What this didn't check:** the scan reads the homepage, the site's public root files and the domain's DNS records. It doesn't read other pages, listings, reviews or what AI assistants actually say about the business.
+6. **What this didn't check:** a scan of the site reads the homepage, the site's public root files and the domain's DNS records. A scan of one page reads that page, and uses the homepage only for a few whole-site checks such as the business markup, so say that the homepage's own text, title and headings weren't checked. Neither reads other pages, listings, reviews or what AI assistants actually say about the business.
 7. **The report's attribution line and disclaimer,** as the scan gives them.
 8. **One question:** offer to start on the first fix. If that one is a commerce finding, offer to explain it instead. With nothing in the top three, leave this out.
 

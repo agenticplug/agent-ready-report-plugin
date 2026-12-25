@@ -11,19 +11,20 @@ Turn the AI search foundations findings into a change someone can make safely, t
 
 If they only want to know what a check or a finding means, answer from `explain_check` and stop. That needs no scan.
 
-Use the scan from this conversation if the site hasn't changed since. Otherwise call `scan_website`. If that tool isn't available, say that Agent Ready Report isn't connected and stop. Never estimate a result.
+Use the scan from this conversation if it covers what they mean and the site hasn't changed since. A report about one page says nothing about the homepage's own text, title or headings, and a report about the homepage says nothing about another page. Otherwise call `scan_website` with the site's address, or with one page's full address when they mean that page. If that tool isn't available, say that Agent Ready Report isn't connected and stop. Never estimate a result.
 
 Work only on AI search foundations checks that failed ("Missing or not working" in the report). If they named one finding, work on that one and mention anything critical in a line.
 
 - **A check says "Couldn't check":** say so and leave it out.
 - **Most checks couldn't run:** don't say that nothing is failing. Give the reason the report gives. If the site turned the scanner away, the next step is to ask whoever runs the hosting or firewall whether automated visitors, AI search crawlers included, are being blocked.
+- **A finding is marked "This page":** the fix is for that page, not the homepage. Name the page in the prompt and leave the other pages alone. If the page redirected, the finding is about the address the report names. Findings marked "Whole site" cover the site itself, but `entitySchema` is still fixed on the homepage only. If one prompt has both kinds, say for each change which it is.
 - **Nothing is failing:** say so and stop.
 
 ## 2. Plan the fixes
 
 Read [references/fixes.md](references/fixes.md) for the checks that fail. Fix what hides the site first: `indexable`, `contentWithoutJs`, `aiCrawlerAccess` and `https`.
 
-If `structuredData` or `entitySchema` fails, read [references/business-block.md](references/business-block.md) and follow it. **The markup is written only after the owner has confirmed the facts in it.** Until they do, show them the list of facts and no markup with those facts in it, even as a draft, and even if they're in a hurry or can't answer now.
+If `entitySchema` fails, or `structuredData` fails on the homepage, read [references/business-block.md](references/business-block.md) and follow it. The block goes on the homepage only. If `structuredData` failed on another page, say that the page needs markup about its own content, and that this skill doesn't write that. Don't put the business block there to make the check pass. **The markup is written only after the owner has confirmed the facts in it.** Until they do, show them the list of facts and no markup with those facts in it, even as a draft, and even if they're in a hurry or can't answer now.
 
 ## 3. Ask what you need, once
 
@@ -40,13 +41,13 @@ If the owner can't answer now, write the prompt for what needs no answer and lis
 
 ## 4. Write the prompt
 
-Call `explain_check` for each check you include. Take the pass criteria and the official sources from its answer, not from memory.
+Call `explain_check` for each check you include. Take the pass criteria and the official sources from its answer, not from memory. On a finding marked "This page", read "homepage" in its answer as that page.
 
 Write one prompt that covers the related changes, in this shape:
 
 ```text
 Goal: <what will be different, in one sentence>
-Site: <address>
+Site: <address, plus the page's own address for a finding marked "This page">
 
 Change
 1. <each change: the file or setting, and what it must contain>
@@ -82,7 +83,7 @@ End the reply that carries a structured data fix with this, in your own words: t
 
 ## 6. Check it worked
 
-The scan reads the live site, so nothing changes in it until the owner publishes. When they say it's live, call `scan_website` again, with the same `sells_online` value as before, and go through each check you worked on: now passing, still failing and why, or couldn't check. A repeat scan within 10 minutes returns the earlier result, so if the time on the report is from before the change, say so and scan again later.
+The scan reads the live site, so nothing changes in it until the owner publishes. When they say it's live, call `scan_website` again, with the same address and `sells_online` value as before, and go through each check you worked on: now passing, still failing and why, or couldn't check. A repeat scan within 10 minutes returns the earlier result, so if the time on the report is from before the change, say so and scan again later.
 
 Report the new tally in the report's own words. Never call it a level or a grade, and don't promise that an assistant will recommend the business.
 

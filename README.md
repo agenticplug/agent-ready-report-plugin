@@ -36,7 +36,7 @@ No. Agent Ready Report's tools only read what a website shows publicly. They nev
 
 ## What are its limits?
 
-Agent Ready Report scans the homepage, a set of standard files and addresses on the site, and the domain's DNS records.
+Agent Ready Report scans the homepage (or the one page you give it), a set of standard files and addresses on the site, and the domain's DNS records.
 
 - It cannot scan private networks, IP addresses or pages behind a login.
 - When a site doesn't answer, or its bot protection stops the scanner, the affected checks usually say "couldn't check" instead of failing.

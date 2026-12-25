@@ -13,12 +13,13 @@ Turn the agent-readiness findings into a change someone can make safely, then ch
 
 If they only want to know what a check or a finding means, answer from `explain_check` and stop. That needs no scan.
 
-Use the scan from this conversation if the site hasn't changed since. Otherwise call `scan_website`. If that tool isn't available, say that Agent Ready Report isn't connected and stop. Never estimate a result.
+Use the scan from this conversation if it covers what they mean and the site hasn't changed since. A report about one page says nothing about whether the homepage has Markdown or WebMCP, and a report about the homepage says nothing about another page. Otherwise call `scan_website` with the site's address, or with one page's full address when they mean that page. If that tool isn't available, say that Agent Ready Report isn't connected and stop. Never estimate a result.
 
 Work only on agent-readiness checks that failed ("Missing or not working" in the report). If they named one finding, work on that one and mention anything critical in a line.
 
 - **A check says "Couldn't check":** say so and leave it out.
 - **Most checks couldn't run:** don't say that nothing is failing. Give the reason the report gives. If the site turned the scanner away, the next step is to ask whoever runs the hosting or firewall whether automated visitors, AI search crawlers included, are being blocked.
+- **A finding is marked "This page":** it is about the page the report names, not the homepage. Name that page in the prompt and leave the other pages alone. Findings marked "Whole site" cover the site itself. If one prompt has both kinds, say for each change which it is.
 - **Nothing is failing:** say so and stop.
 
 ## 2. Sort them
@@ -43,13 +44,13 @@ If the owner can't answer now, go ahead with the "Any site" group and list what 
 
 ## 4. Write the prompt
 
-Call `explain_check` for each check you include. Take the pass criteria and the official sources from its answer, not from memory.
+Call `explain_check` for each check you include. Take the pass criteria and the official sources from its answer, not from memory. On a finding marked "This page", read "homepage" in its answer as that page.
 
 Write one prompt that covers the related changes, in this shape:
 
 ```text
 Goal: <what will be different, in one sentence>
-Site: <address>
+Site: <address, plus the page's own address for a finding marked "This page">
 
 Change
 1. <each change: the file or setting, and what it must contain>
@@ -81,7 +82,7 @@ If you are working in the site's own code right now, offer to make the change yo
 
 ## 5. Check it worked
 
-The scan reads the live site, so nothing changes in it until the owner publishes. When they say it's live, call `scan_website` again, with the same `sells_online` value as before, and go through each check you worked on: now passing, still failing and why, or couldn't check. A repeat scan within 10 minutes returns the earlier result, so if the time on the report is from before the change, say so and scan again later.
+The scan reads the live site, so nothing changes in it until the owner publishes. When they say it's live, call `scan_website` again, with the same address and `sells_online` value as before, and go through each check you worked on: now passing, still failing and why, or couldn't check. A repeat scan within 10 minutes returns the earlier result, so if the time on the report is from before the change, say so and scan again later.
 
 Report the new tally in the report's own words. Never call it a level or a grade.
 

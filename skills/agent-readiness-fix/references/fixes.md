@@ -36,6 +36,7 @@ Allow: /
 Write a signal only for the ones they answered. Say that these state a preference. They don't block anyone.
 
 **Markdown for agents** (`markdownNegotiation`)
+- The finding is about one page: the homepage, or the page that was scanned. If the platform can only do this for the whole site, ask the owner first.
 - The same address returns Markdown when a visitor asks for `text/markdown`, and the normal page to everyone else.
 - The Markdown says what the page says: same facts, nothing added for machines.
 - A page marked noindex gets no Markdown version, unless the Markdown carries the same noindex in its response header.
@@ -44,7 +45,7 @@ Write a signal only for the ones they answered. Say that these state a preferenc
 - If the host can't do it, leave it out.
 
 **WebMCP** (`webMcp`), emerging
-- Only for something the page already does, such as a search, booking or quote form.
+- Only for something the page in the finding already does, such as a search, booking or quote form.
 - The simplest version labels the form that's there with `toolname` and `tooldescription`. The assistant fills the form in and the visitor presses the button.
 - Never add `toolautosubmit` to a form that sends, books or buys something. It lets the assistant submit without the visitor checking.
 - A tool added in a script is for actions with no form. It has to ask the visitor to confirm, in the page, before anything is sent, booked or bought.
@@ -73,4 +74,4 @@ Leave these out unless the owner has said they have the service. When they do, a
 | `a2aAgentCard` | The business's own AI agent, open to other agents | Describe what it can do and its real address |
 | `dnsAid` | An agent or MCP server, and access to the domain's DNS | DNS changes can take the site or email down. The person who manages the domain adds the record; a coding agent doesn't |
 
-All of these files are public. Never put anything private in them, such as sign-in details.
+All of these files are public. Never put anything private in them, such as an access token or a private key.
